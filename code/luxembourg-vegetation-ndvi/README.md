@@ -60,3 +60,5 @@ python forest_check_fig.py figs
 - WorldCover tree cover (1,199 km²) is larger than official forest statistics, because it counts every group of trees, including hedges and parks.
 - NDVI saturates in dense vegetation and cannot show forest loss after regrowth (see the forest check).
 - No atmospheric correction beyond Sen2Cor, and no BRDF correction.
+
+The scripts and figures were made with AI help (Claude).

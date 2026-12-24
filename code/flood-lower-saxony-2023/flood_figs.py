@@ -1,4 +1,5 @@
 """Figures for the Christmas 2023 flood project (Aller/Weser, Verden)."""
+# Made with AI help (Claude).
 import sys, os, json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

@@ -1,4 +1,5 @@
 """Cloud-free Sentinel-2 true-colour background (summer 2023) on the flood grid."""
+# Made with AI help (Claude).
 import numpy as np, warnings
 warnings.filterwarnings("ignore")
 from collections import defaultdict

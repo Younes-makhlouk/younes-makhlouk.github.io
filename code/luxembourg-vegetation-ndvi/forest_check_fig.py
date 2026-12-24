@@ -1,4 +1,5 @@
 """Forest check: true colour vs NDVI at the place with the most Global Forest Watch (Hansen) loss in 2022-2024."""
+# Made with AI help (Claude).
 import sys, os, glob, json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

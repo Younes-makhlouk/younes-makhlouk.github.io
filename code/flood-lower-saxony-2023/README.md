@@ -51,3 +51,5 @@ python flood_figs.py figures
 - The 8 Jan 2024 image was not used because the whole scene, land included, became darker, probably from frost or snow.
 - Two of the four orbits over the area showed much less water, probably because of wind-roughened water or a steeper viewing angle. This is why only one orbit is used.
 - No validation yet. Next step: compare with official flood zones (Überschwemmungsgebiete) and with Copernicus EMS maps, where available.
+
+The scripts and figures were made with AI help (Claude).

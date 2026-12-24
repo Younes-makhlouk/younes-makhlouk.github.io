@@ -1,4 +1,5 @@
 """NDVI time series 2019–2026 for Luxembourg by land cover (80 m, every usable date)."""
+# Made with AI help (Claude).
 import time, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pystac_client import Client

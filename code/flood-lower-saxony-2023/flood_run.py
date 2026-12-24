@@ -1,4 +1,5 @@
 """Map the Christmas 2023 flood on the Aller/Weser (Verden) from Sentinel-1 RTC (change detection)."""
+# Made with AI help (Claude).
 import json, time, warnings, numpy as np
 warnings.filterwarnings("ignore")
 from scipy import ndimage

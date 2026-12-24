@@ -1,4 +1,5 @@
 """Sentinel-1 flood mapping (change detection) – Aller/Weser around Verden, Christmas 2023."""
+# Made with AI help (Claude).
 import numpy as np, rasterio, planetary_computer as pc
 from collections import defaultdict
 from pystac_client import Client

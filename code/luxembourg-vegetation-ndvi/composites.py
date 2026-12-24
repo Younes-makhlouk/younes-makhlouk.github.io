@@ -1,4 +1,5 @@
 """Summer (Jun–Aug) median NDVI composites for Luxembourg at 20 m."""
+# Made with AI help (Claude).
 import os, sys, time, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from pystac_client import Client

@@ -1,5 +1,5 @@
 // Vegetation change in Luxembourg, summer 2021 vs summer 2026 (Sentinel-2 NDVI)
-// Google Earth Engine Code Editor script. Not run in Earth Engine yet.
+// Google Earth Engine Code Editor script, made with AI help (Claude). Not run in Earth Engine yet.
 // Same method as the Python version:
 //   1. median NDVI of all clear pixels June-August, for 2021 and 2026
 //   2. change map 2026 - 2021 and median NDVI per land cover (ESA WorldCover 2021)

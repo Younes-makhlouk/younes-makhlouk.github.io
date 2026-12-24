@@ -1,4 +1,5 @@
 """Sentinel-2 NDVI for Luxembourg on the national grid (LUREF, EPSG:2169)."""
+# Made with AI help (Claude).
 import os, json, urllib.request, numpy as np, rasterio
 from collections import defaultdict
 from rasterio.vrt import WarpedVRT

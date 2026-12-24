@@ -1,4 +1,5 @@
 """Vegetation change in Luxembourg, summer 2021 vs summer 2026: numbers and figures."""
+# Made with AI help (Claude).
 import sys, os, json, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
