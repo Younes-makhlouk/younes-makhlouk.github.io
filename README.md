@@ -10,4 +10,3 @@ Website: https://younes-makhlouk.github.io/
 | NDVI in Luxembourg, summer 2021 vs 2026 (Sentinel-2) | [page](https://younes-makhlouk.github.io/projects/luxembourg-vegetation-ndvi.html) | [code](code/luxembourg-vegetation-ndvi) |
 | Christmas 2023 flood in Lower Saxony (Sentinel-1) | [page](https://younes-makhlouk.github.io/projects/flood-lower-saxony-2023.html) | [code](code/flood-lower-saxony-2023) |
 | Growing macroalgae in tubular nets, master's thesis 2023 | [page](https://younes-makhlouk.github.io/projects/macroalgae-tubular-nets.html) | [data, chart and map](code/macroalgae-tubular-nets) |
-| Rabat's drinking-water reservoir, 2017–2026 (Sentinel-2) | [page](https://younes-makhlouk.github.io/projects/rabat-reservoir.html) | [code](code/rabat-reservoir) |
