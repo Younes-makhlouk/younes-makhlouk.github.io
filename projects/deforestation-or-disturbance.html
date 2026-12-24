@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deforestation and forest disturbance (story map) · Younes Makhlouk</title>
+  <meta name="description" content="Story map about deforestation, forest disturbance and how satellites monitor both, by Younes Makhlouk, Universität Trier.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="story-page">
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Younes Makhlouk</a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn btn-small" href="../files/Younes_Makhlouk_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="story-bar">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <a class="btn btn-small" href="https://storymaps.arcgis.com/stories/559f34587b8b486eb57d8189f85e347d" target="_blank" rel="noopener">Open full screen</a>
+  </div>
+
+  <main class="story-frame">
+    <p>Loading the story map. This can take a few seconds. <a href="https://storymaps.arcgis.com/stories/559f34587b8b486eb57d8189f85e347d" target="_blank" rel="noopener">Open it on ArcGIS instead</a></p>
+    <iframe src="https://storymaps.arcgis.com/stories/559f34587b8b486eb57d8189f85e347d" title="Story map: Deforestation and Forest Disturbance" allowfullscreen allow="fullscreen"></iframe>
+  </main>
+  <script>
+    // ArcGIS only shows the story inside a page with a web address, not in a file opened by double-click.
+    if (location.protocol === "file:") {
+      var frame = document.querySelector(".story-frame");
+      frame.innerHTML = '<p>The story map can\'t be shown inside a file on your computer. It will show here once the site is online.<br><br>' +
+        '<a class="btn" href="https://storymaps.arcgis.com/stories/559f34587b8b486eb57d8189f85e347d" target="_blank" rel="noopener">Open the story map</a></p>';
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How green was Luxembourg? Sentinel-2 NDVI 2021 vs 2026 · Younes Makhlouk</title>
+  <meta name="description" content="Summer vegetation greenness (NDVI) across Luxembourg in 2021 and 2026 from Sentinel-2, with a 2019–2026 time series by land cover and a forest check against Global Forest Watch.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Younes Makhlouk</a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn btn-small" href="../files/Younes_Makhlouk_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="wrap narrow">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <p class="eyebrow">Personal project · Vegetation monitoring</p>
+        <h1>How green was Luxembourg? Sentinel-2 NDVI, summer 2021 vs summer 2026</h1>
+        <p class="lead">I compared vegetation greenness across the whole country in two summers five years apart, then checked
+          every clear Sentinel-2 image since 2019 to see whether the difference is real. Forests stayed the same, but grassland
+          and cropland were much browner in 2026. Only the 2022 drought summer was browner.</p>
+        <ul class="tags"><li>Sentinel-2</li><li>NDVI</li><li>Time series</li><li>Python</li><li>LUREF (EPSG:2169)</li></ul>
+        <dl class="keyfacts">
+          <div><dt>Area</dt><dd>2,593 km², all of Luxembourg</dd></div>
+          <div><dt>Median NDVI</dt><dd>0.80 → 0.64</dd></div>
+          <div><dt>Grassland</dt><dd>0.78 → 0.52</dd></div>
+          <div><dt>Images analysed</dt><dd>683 dates, 2019–2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow prose">
+        <h2>Question</h2>
+        <p>How much greener or browner was Luxembourg in summer 2026 than five years earlier? Which land is affected,
+           and is the difference real or just caused by clouds and image dates? NDVI (normalised difference vegetation index)
+           compares near-infrared and red light. Dense, healthy vegetation has high values, around 0.8–0.9. Dry grass, bare soil and harvested fields have low values.</p>
+
+        <figure>
+          <img src="../img/luxembourg/01_ndvi_2021_2026.png" alt="NDVI maps of Luxembourg, summer 2021 and summer 2026">
+          <figcaption>Median NDVI of all clear Sentinel-2 pixels from June to August, at 20 m on the Luxembourg national grid (LUREF).
+            Forests (dark green) look the same in both years. Grassland and fields turned yellow and orange in 2026.</figcaption>
+        </figure>
+
+        <h2>Data and method</h2>
+        <ol>
+          <li><strong>Sentinel-2 Level-2A</strong> surface reflectance (open data on AWS). Clouds, shadows and snow are removed with the Scene Classification Layer.</li>
+          <li><strong>Summer composites:</strong> NDVI for every clear pixel of every date, then the median per pixel for June–August.
+              2021 had only 10 usable dates because it was a very cloudy summer, and 2026 had 21. Even so, almost every pixel had at least 3 clear looks.</li>
+          <li><strong>Change map</strong> (2026 minus 2021) and the median per land-cover class from ESA WorldCover 2021.</li>
+          <li><strong>Time series:</strong> all 683 Sentinel-2 dates from 2019 to 2026, with the median NDVI of forest, grassland and cropland for each clear date.</li>
+          <li><strong>Forest check:</strong> NDVI on the pixels where Global Forest Watch (Hansen) recorded forest loss in 2022–2024.</li>
+        </ol>
+        <p>All processing is in Python (STAC search, rasterio, NumPy, pandas, Matplotlib). The same workflow is also written as a Google Earth Engine script, which has not been run yet.
+           Reading the files' built-in overviews instead of the full 10 m bands made the download about 4–60 times smaller. I first checked that the overviews are exact averages.</p>
+
+        <h2>Results</h2>
+        <h3>1. Fields and meadows turned brown, forests did not</h3>
+        <figure>
+          <img src="../img/luxembourg/02_ndvi_change.png" alt="Map of NDVI change between summer 2021 and summer 2026 in Luxembourg">
+          <figcaption>NDVI change from summer 2021 to summer 2026. Brown means less green in 2026. The farmland of the Gutland in the
+            centre and south, and the Moselle region in the east, lost the most. The forested valleys stayed neutral.</figcaption>
+        </figure>
+        <p>NDVI fell by more than 0.1 on <strong>42 %</strong> of the country and rose by more than 0.1 on only 3 %. The change depends
+           strongly on land cover. Forest stayed at 0.86, while grassland dropped from <strong>0.78 to 0.52</strong> and cropland from <strong>0.63 to 0.41</strong>.</p>
+        <figure>
+          <img src="../img/luxembourg/03_ndvi_by_landcover.png" alt="Bar chart of median summer NDVI by land cover in 2021 and 2026">
+          <figcaption>Median summer NDVI per land-cover class (ESA WorldCover 2021).</figcaption>
+        </figure>
+
+        <h3>2. The time series: 2026 was the second-brownest summer since 2019</h3>
+        <p>Two summers alone can mislead. One cloudy summer might only have images from June, the other from August, after the harvest.
+           So I calculated NDVI for every clear date since 2019. The pattern is clear:</p>
+        <ul>
+          <li><strong>2022</strong>, the year of the big European drought, had by far the brownest summer. Grassland was 0.21 below the 2019–2026 average.</li>
+          <li><strong>2026</strong> comes second, at −0.09. <strong>2021</strong>, a very wet summer, was the greenest, at +0.10.</li>
+          <li>Comparing the same months removes the date effect. Grassland NDVI in 2026 was lower than in 2021 in June (0.67 vs 0.73),
+              July (0.49 vs 0.74) and August (0.36 vs 0.77). August 2026 has the lowest grassland and forest values of the whole series,
+              but August rests on very few clear dates: 1 in 2021 and 2 in 2026.</li>
+        </ul>
+        <figure>
+          <img src="../img/luxembourg/04_timeseries.png" alt="NDVI time series 2019 to 2026 for forest, grassland and cropland, and summer anomalies per year">
+          <figcaption>Top: median NDVI of forest, grassland and cropland on every clear date (dots) and a 45-day running median (lines).
+            Bottom: how much greener or browner each summer was than the 2019–2026 average.</figcaption>
+        </figure>
+
+        <h3>3. Forest check: what NDVI cannot see</h3>
+        <p>I first tried to map forest loss from the NDVI drop. To test it, I compared it with Global Forest Watch, which records
+           <strong>1,927 ha</strong> of forest loss in Luxembourg in 2022–2024. On those pixels, summer NDVI barely changed: 0.82 in 2021 and
+           <strong>0.81 in 2026</strong> (stable forest: 0.86 in both years). Clearings grow back with grass, shrubs and young trees
+           within one or two seasons, and NDVI sees them as "green". Summer NDVI therefore cannot map forest loss a few years after it happens.
+           That needs a SWIR-based index such as NBR, or yearly images.</p>
+        <figure>
+          <img src="../img/luxembourg/05_forest_check.png" alt="True colour and NDVI images of a forest area in northern Luxembourg in 2021 and 2026 with Global Forest Watch loss outlines">
+          <figcaption>The 3 × 3 km window with the most recorded loss, in the forested Ösling in the north. Inside the cyan outlines, NDVI on
+            25 June 2026 was 0.83, about the same as the rest of the window (0.84).</figcaption>
+        </figure>
+
+        <h2>Limitations</h2>
+        <ul>
+          <li>The 2021 vs 2026 comparison sets a wet summer against a dry one. Rainfall data from MeteoLux should be added to link the browning to the weather.</li>
+          <li>Cloudy summers give few clear dates, only 7–11 per summer in the time series, so single months can rest on one or two images.</li>
+          <li>WorldCover counts every group of trees as forest, including hedges and parks, so its 1,199 km² is larger than official forest statistics.</li>
+          <li>NDVI saturates in dense vegetation. It shows dryness in grass and crops well, but not damage inside forests.</li>
+        </ul>
+
+        <h2>What I would do next</h2>
+        <ul>
+          <li>Add MeteoLux precipitation and temperature and test how much of the summer NDVI anomaly they explain.</li>
+          <li>Map forest disturbance with NBR (near-infrared and shortwave infrared) every year and compare again with Global Forest Watch.</li>
+          <li>Split grassland and cropland by farm parcels (LPIS) to separate drought stress from mowing and harvest dates.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <p>Python scripts (open data, no account needed), the time series table, the summary numbers and a Google Earth Engine version of the
+           workflow (not run yet). <a href="https://github.com/younes-makhlouk/younes-makhlouk.github.io/tree/main/code/luxembourg-vegetation-ndvi" target="_blank" rel="noopener">See the code on GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Younes Makhlouk</div>
+  </footer>
+</body>
+</html>

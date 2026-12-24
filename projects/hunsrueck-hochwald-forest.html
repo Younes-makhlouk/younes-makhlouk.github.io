@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest condition in the Hunsrück-Hochwald National Park · Younes Makhlouk</title>
+  <meta name="description"
+    content="Interactive map of forest condition in the Hunsrück-Hochwald National Park, Germany, from Sentinel-2 satellite images, with maps of forest types and canopy height.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Younes Makhlouk</a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn btn-small" href="../files/Younes_Makhlouk_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="wrap narrow">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <p class="eyebrow">Course project · Universität Trier · 2026</p>
+        <h1>Forest condition in the Hunsrück-Hochwald National Park</h1>
+        <p class="lead">Drought and bark beetles have hit the spruce forests of this national park near Trier. In a
+          forest remote sensing course I used
+          satellite images to map where the vegetation is dense and moist and where it is sparse or dry, and put the
+          result online
+          as an interactive map.</p>
+        <ul class="tags">
+          <li>Sentinel-2</li>
+          <li>LiDAR</li>
+          <li>Forest</li>
+          <li>ArcGIS Pro</li>
+          <li>SNAP</li>
+          <li>Web map</li>
+        </ul>
+        <p class="live-actions"><a class="btn"
+            href="https://zimk-uni-trier.maps.arcgis.com/apps/instant/basic/index.html?appid=f39035e76c474d17ae5648d2376d4855"
+            target="_blank" rel="noopener">Open the live map</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow prose">
+        <h2>The interactive map</h2>
+        <p>The map shows the Normalized Burn Ratio (NBR), an index that reacts to green vegetation and its moisture.
+          Dark green means
+          dense, moist vegetation. Yellow means sparse or dry vegetation, for example where trees have died or been
+          cleared.</p>
+        <figure>
+          <div class="live-map" id="live-map"
+            data-src="https://zimk-uni-trier.maps.arcgis.com/apps/instant/basic/index.html?appid=f39035e76c474d17ae5648d2376d4855">
+            <img src="../img/hunsrueck/01_nbr_map.jpg"
+              alt="NBR map of the Hunsrück-Hochwald National Park: mostly dark green forest with yellow patches of sparse or dry vegetation">
+            <button type="button" class="btn">Load the live map here</button>
+          </div>
+          <figcaption>NBR from Sentinel-2 for the forests of the park and its surroundings.
+            <a href="../files/hunsrueck-hochwald-nbr-map.pdf" target="_blank" rel="noopener">Open this map as a PDF</a>.
+            The live map loads from arcgis.com.
+          </figcaption>
+        </figure>
+
+        <h2>Forest types</h2>
+        <p>I also separated deciduous from coniferous forest with a Random Forest classifier. It got 73 % of the test
+          points right. The most
+          useful clue was how green the canopy gets at its peak.</p>
+        <figure>
+          <img src="../img/hunsrueck/02_forest_type.jpg"
+            alt="Forest type map of the park with deciduous forest, coniferous forest and non-forest">
+          <figcaption>Deciduous forest, coniferous forest and non-forest.</figcaption>
+        </figure>
+
+        <h2>Canopy height</h2>
+        <p>From open laser scanning (LiDAR) data I calculated how tall the trees are, by subtracting the height of the
+          ground from the height of
+          the surface above it. The model covers part of the north of the park and shows heights from 0 to 36 m.</p>
+        <figure>
+          <a href="../img/hunsrueck/03_canopy_height.jpg" target="_blank" rel="noopener"><img
+              src="../img/hunsrueck/03_canopy_height.jpg"
+              alt="Map of the national park's zones with a detail map of canopy height in its northern part, from 0 to 36 metres"></a>
+          <figcaption>The park's zones and the canopy height model. The streaks along the southern edge come from gaps
+            in the laser data, not from
+            real trees. Click to enlarge.</figcaption>
+        </figure>
+
+        <h2>How I made it</h2>
+        <ul>
+          <li>Prepared the Sentinel-2 images in SNAP and calculated two vegetation indices, NDVI and NBR. In a small set
+            of sample points
+            they agreed closely (r = 0.93).</li>
+          <li>Used OpenStreetMap forest areas to limit the map to forest.</li>
+          <li>Trained the forest type classifier on reference areas I marked by hand.</li>
+          <li>Built the ground and surface models from the laser points in ArcGIS Pro.</li>
+          <li>Designed the maps in ArcGIS Pro and published the web map with ArcGIS Online.</li>
+        </ul>
+
+        <h2>Credits</h2>
+        <p>Made in the course <em>Forest Remote Sensing / Ecosystem Remote Sensing and Modeling</em>, Universität Trier.
+          Contains modified Copernicus Sentinel data. Forest areas © <a href="https://www.openstreetmap.org/copyright"
+            target="_blank" rel="noopener">OpenStreetMap contributors</a>.
+          LiDAR: ©GeoBasis-DE / LVermGeoRP 2026, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank"
+            rel="noopener">dl-de/by-2-0</a>,
+          <a href="https://www.lvermgeo.rlp.de" target="_blank" rel="noopener">www.lvermgeo.rlp.de</a>, data processed.
+          Background: Esri, Intermap, NASA, NGA, USGS.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelector('#live-map button').addEventListener('click', function () {
+      var box = document.getElementById('live-map'), map = document.createElement('iframe');
+      map.src = box.dataset.src;
+      map.title = 'Interactive NBR map of the Hunsrück-Hochwald National Park';
+      map.allowFullscreen = true;
+      box.replaceChildren(map);
+    });
+  </script>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Younes Makhlouk</div>
+  </footer>
+</body>
+
+</html>

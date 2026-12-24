@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rabat's drinking-water reservoir through drought and recovery, 2017–2026 · Younes Makhlouk</title>
+  <meta name="description" content="Water surface of the Sidi Mohammed Ben Abdellah reservoir on the Bouregreg, upstream of Rabat, from cloud-free Sentinel-2 images 2017–2026: the drought low in 2023 and the recovery.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Younes Makhlouk</a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn btn-small" href="../files/Younes_Makhlouk_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="wrap narrow">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <p class="eyebrow">Personal project · Water resources</p>
+        <h1>Rabat's drinking-water reservoir through drought and recovery, 2017–2026</h1>
+        <p class="lead">This project follows the reservoir that supplies much of Rabat's drinking water, the Sidi Mohammed Ben Abdellah dam on the Bouregreg, with
+          174 cloud-free Sentinel-2 images. Its water surface fell from about 40.1 km² to 13.7 km² in September 2023,
+          then recovered to about 38.7 km² in March 2026.</p>
+        <ul class="tags"><li>Sentinel-2</li><li>Water mapping</li><li>MNDWI / NDWI</li><li>Time series</li><li>Python</li></ul>
+        <dl class="keyfacts">
+          <div><dt>Highest surface</dt><dd>40.1 km²</dd></div>
+          <div><dt>Lowest surface</dt><dd>13.7 km²</dd></div>
+          <div><dt>Loss at the low</dt><dd>−66 %</dd></div>
+          <div><dt>Cloud-free dates</dt><dd>174</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow prose">
+        <h2>Question</h2>
+        <p>Morocco went through several dry years in a row after 2018. How much did Rabat's main reservoir shrink, when was the
+           low point, and how fast did it come back? Can a free satellite time series follow this without any field data?</p>
+
+        <figure>
+          <img src="../img/rabat/02_water_area_timeseries.png" alt="Chart of the reservoir's water surface from 2017 to 2026">
+          <figcaption>Water surface of the reservoir on every cloud-free date. The dashed line marks the start of the water transfer
+            from the Sebou basin on 28 August 2023.</figcaption>
+        </figure>
+
+        <h2>Data and method</h2>
+        <ol>
+          <li><strong>Sentinel-2 L2A</strong> surface reflectance from Earth Search (AWS), January 2017 to December 2026. I keep the two clearest
+              dates of each month (299 dates).</li>
+          <li><strong>Clear pixels</strong> come from the scene classification layer (SCL): clouds, cloud shadows and no-data are removed.</li>
+          <li><strong>Water</strong> is where MNDWI (green vs shortwave infrared) <em>or</em> NDWI (green vs near infrared) is above 0.
+              My first version used MNDWI only. On some late-summer dates the lake was dark green with algae, and MNDWI missed part of it.
+              This gave false dips of 5–7 km² that showed up as water in true colour. Adding NDWI fixed this.</li>
+          <li><strong>Lake zone:</strong> every pixel that was water on at least 5 % of the clear looks and is connected to the reservoir.</li>
+          <li><strong>Water surface per date</strong>, only when at least 98 % of the lake zone is cloud-free. Dates far (&gt; 15 %) from the
+              90-day running median, or single dates that jump away from both neighbours and straight back, are flagged as haze
+              or thin cloud and left out (4 dates).</li>
+        </ol>
+
+        <h2>Results</h2>
+        <ul>
+          <li>The water surface was highest on <strong>17 April 2018</strong>, at <strong>40.1 km²</strong>.</li>
+          <li>From 2019 it fell year after year. The lowest value was <strong>13.7 km²</strong> on 23 September 2023,
+              66 % less than the highest. By then the upstream arms of the lake were dry.</li>
+          <li>The low came a few weeks after the water transfer from the Sebou basin started (28 August 2023). The surface stayed
+              between about 16 and 22 km² through 2024 and rose strongly with the rains of winter 2024–25 and 2025–26.</li>
+          <li>The highest value after the drought was <strong>38.7 km²</strong> on 31 March 2026. That is close to
+              the highest value of 2018.</li>
+        </ul>
+        <table class="simple">
+          <thead><tr><th>Year</th><th>Median water surface (km²)</th></tr></thead>
+          <tbody><tr><td>2017</td><td>33.6</td></tr><tr><td>2018</td><td>38.4</td></tr><tr><td>2019</td><td>35.2</td></tr><tr><td>2020</td><td>30.0</td></tr><tr><td>2021</td><td>28.0</td></tr><tr><td>2022</td><td>20.4</td></tr><tr><td>2023</td><td>15.8</td></tr><tr><td>2024</td><td>20.9</td></tr><tr><td>2025</td><td>31.3</td></tr><tr><td>2026</td><td>34.8</td></tr></tbody>
+        </table>
+        <figure>
+          <img src="../img/rabat/01_reservoir_maps.png" alt="Maps of the reservoir: lowest and highest water surface, and how often each pixel was water">
+          <figcaption>Left: the highest and lowest water surface. Right: how often each pixel was water, from always (dark blue)
+            to rarely (light blue). The upstream arms are the first to dry out.</figcaption>
+        </figure>
+
+        <h2>Limitations</h2>
+        <ul>
+          <li>This is <strong>surface area</strong>, not volume. Turning it into volume needs the reservoir's area–volume curve, which I don't have.</li>
+          <li>The 20 m pixels mix water and land along the shore and in the narrow arms. The area can be off by a few percent.</li>
+          <li>Two dates per month can miss short events, and winter months often have no fully clear date.</li>
+          <li>I did not validate against the official daily fill levels. The broad pattern matches reported values: the reservoir was almost
+              full in January 2026 (about 99 %), about 88 % full on 1 June 2026 and about 75 % at the end of August 2026.</li>
+        </ul>
+
+        <h2>What I would do next</h2>
+        <ul>
+          <li>Combine the surface area with a DEM or an area–volume curve to estimate stored volume, and compare it with the official fill levels.</li>
+          <li>Add Sentinel-1 radar for the cloudy winter months.</li>
+          <li>Track algal blooms in summer with chlorophyll indices, since they affect drinking-water treatment.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <p>Python scripts (open Sentinel-2 data, no account needed), the area per date as CSV, and the summary numbers.
+           <a href="https://github.com/younes-makhlouk/younes-makhlouk.github.io/tree/main/code/rabat-reservoir" target="_blank" rel="noopener">See the code on GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Younes Makhlouk</div>
+  </footer>
+</body>
+</html>

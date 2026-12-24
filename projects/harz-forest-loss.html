@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest loss and recovery in Harz National Park · Younes Makhlouk</title>
+  <meta name="description" content="Mapping forest loss and recovery in Harz National Park with Sentinel-2, Google Earth Engine and ArcGIS Pro.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Younes Makhlouk</a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn btn-small" href="../files/Younes_Makhlouk_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="wrap narrow">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <p class="eyebrow">Personal project · 2026</p>
+        <h1>Forest loss and recovery in Harz National Park</h1>
+        <p class="lead">Dry summers and bark beetles have killed large parts of the spruce forest in the Harz mountains.
+          I used Sentinel-2 images in Google Earth Engine to map when the forest in the national park was lost and whether it is turning green again.</p>
+        <ul class="tags"><li>Google Earth Engine</li><li>ArcGIS Pro</li><li>Sentinel-2</li><li>Change detection</li><li>Forest</li></ul>
+        <dl class="keyfacts">
+          <div><dt>Forest in 2017</dt><dd>199 km²</dd></div>
+          <div><dt>Lost 2018–2025</dt><dd>104 km² (52 %)</dd></div>
+          <div><dt>Worst years</dt><dd>2020 and 2021</dd></div>
+          <div><dt>Green again in 2026</dt><dd>42 % of the loss</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow prose">
+        <h2>Is it turning green again?</h2>
+        <p>In summer 2026, 42 % of the lost forest was green again. On the other 58 % the signal was still low.
+          Green does not always mean new trees, it can also be grass or shrubs.</p>
+        <figure>
+          <a href="../img/harz/03_recovery_map.jpg" target="_blank" rel="noopener"><img src="../img/harz/03_recovery_map.jpg"
+              alt="Forest recovery map of Harz National Park: lost forest that is still low in dark red, lost forest that is green again in green. The still low areas lie mostly around the Brocken and in the south-west, the green ones in the south"></a>
+          <figcaption>My map, made in ArcGIS Pro. Click to enlarge.</figcaption>
+        </figure>
+        <p>In the rest of the Harz, less of the forest was lost (29 %) and more of the lost area was green again (63 %).</p>
+
+        <h2>Before and after</h2>
+        <div class="photo-grid">
+          <figure>
+            <img src="../img/harz/01_2017.jpg" alt="Satellite image of Harz National Park in August 2017, mostly covered by dark green spruce forest">
+            <figcaption>23 August 2017</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/harz/01_2026.jpg" alt="The same place in August 2026: most of the dark forest is gone, the ground is light green and brown">
+            <figcaption>13 August 2026</figcaption>
+          </figure>
+        </div>
+        <p>The same 6 km wide piece of the park, north of Sankt Andreasberg. The dark green is spruce forest.</p>
+
+        <h2>When was the forest lost?</h2>
+        <p>Just over half of the forest in the park was lost in eight years. 2020 and 2021 were the worst: 71 % of the loss happened in these two years.</p>
+        <figure>
+          <a href="../img/harz/02_year_of_loss.jpg" target="_blank" rel="noopener"><img src="../img/harz/02_year_of_loss.jpg"
+              alt="Map of Harz National Park with the year of forest loss. The earliest loss is near Schierke and Braunlage, the later loss is mostly in the west"></a>
+          <ul class="legend">
+            <li><i style="background:#5c1a02"></i>2018–2019</li><li><i style="background:#b03a05"></i>2020</li><li><i style="background:#ee6c12"></i>2021</li><li><i style="background:#fdb04f"></i>2022–2025</li><li><i style="background:#b4c6ae"></i>Other forest</li>
+          </ul>
+          <figcaption>Year in which the forest was lost. Click to enlarge.</figcaption>
+        </figure>
+
+        <figure>
+          <p class="bars-title" id="bars-title">Forest lost per year (km²)</p>
+          <ol class="bars" aria-labelledby="bars-title">
+            <li><b>8</b><i style="--h:16.8;background:#5c1a02"></i><span>2018</span></li>
+            <li><b>14</b><i style="--h:31.7;background:#5c1a02"></i><span>2019</span></li>
+            <li><b>45</b><i style="--h:100;background:#b03a05"></i><span>2020</span></li>
+            <li><b>28</b><i style="--h:61.5;background:#ee6c12"></i><span>2021</span></li>
+            <li><b>6</b><i style="--h:13.1;background:#fdb04f"></i><span>2022</span></li>
+            <li><b>2</b><i style="--h:4.6;background:#fdb04f"></i><span>2023</span></li>
+            <li><b>0.1</b><i style="--h:0.3;background:#fdb04f"></i><span>2024</span></li>
+            <li><b>&lt;0.1</b><i style="--h:0.1;background:#fdb04f"></i><span>2025</span></li>
+          </ol>
+        </figure>
+        <p>I call this forest loss and not deforestation, because most of the land is not being turned into something else, like fields or buildings.</p>
+
+        <h2>How I made it</h2>
+        <ul>
+          <li>Made one clear image per summer, 2017 to 2026, from all Sentinel-2 images with less than 50 % clouds.</li>
+          <li>Calculated the Normalized Burn Ratio (NBR). It is high for healthy forest and drops when trees die or are cut.</li>
+          <li>Counted forest as lost when its NBR was at least 0.20 lower than in 2017 for two summers in a row. Patches under 0.5 ha are left out.</li>
+          <li>Took the forest area from the Hansen Global Forest Change map.</li>
+          <li>Smoothed the recovery map with a majority filter, clipped it to the national park and designed it in ArcGIS Pro. The numbers come from the data before smoothing.</li>
+        </ul>
+        <p>I ran the analysis in Google Earth Engine and made the recovery map in ArcGIS Pro. The script and the year map were made with AI help.</p>
+
+        <h2>Check and limits</h2>
+        <ul>
+          <li>More than 99 % of the loss I found is also marked as loss in the Hansen map. Hansen shows more loss in total (120 km²), my rule is stricter.</li>
+          <li>Forest that was already lost before 2018 is not counted.</li>
+          <li>The map shows loss, not its cause. Storm damage and normal felling are included.</li>
+          <li>There was no check in the field.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <p>The Google Earth Engine script and the results for the whole Harz. <a href="https://github.com/younes-makhlouk/younes-makhlouk.github.io/tree/main/code/harz-forest-loss" target="_blank" rel="noopener">See the code on GitHub</a>.</p>
+
+        <h2>Credits</h2>
+        <p>Contains modified Copernicus Sentinel data 2017–2026. Forest area and comparison:
+          <a href="https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html" target="_blank" rel="noopener">Hansen et al. 2013, Global Forest Change v1.12</a>,
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Park border: © Bundesamt für Naturschutz (BfN) 2026, data edited.
+          Relief: Esri, Intermap, NASA, NGA, USGS (recovery map) and Copernicus DEM (year map).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Younes Makhlouk</div>
+  </footer>
+</body>
+</html>

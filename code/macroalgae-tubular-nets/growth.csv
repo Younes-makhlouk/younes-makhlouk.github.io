@@ -1,0 +1,17 @@
+set-up,day,wet_weight_g,relative_to_start,specific_growth_rate_pct_per_day_since_start
+"rope, per tuft",0,100,1.0,
+"rope, per tuft",15,348.6,3.486,8.33
+"rope, per tuft",30,429.57,4.296,4.86
+"rope, per tuft",45,749.65,7.497,4.48
+"net, shallow, perpendicular to current, per m",0,500,1.0,
+"net, shallow, perpendicular to current, per m",15,757.96,1.516,2.77
+"net, shallow, perpendicular to current, per m",30,931.47,1.863,2.07
+"net, shallow, perpendicular to current, per m",45,621.67,1.243,0.48
+"net, shallow, parallel to current, per m",0,500,1.0,
+"net, shallow, parallel to current, per m",15,506.85,1.014,0.09
+"net, shallow, parallel to current, per m",30,744.49,1.489,1.33
+"net, shallow, parallel to current, per m",45,496.545,0.993,-0.02
+"net, deeper, per m",0,500,1.0,
+"net, deeper, per m",15,408.49,0.817,-1.35
+"net, deeper, per m",30,334.46,0.669,-1.34
+"net, deeper, per m",45,0,0.0,

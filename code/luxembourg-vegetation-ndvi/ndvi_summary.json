@@ -1,0 +1,283 @@
+{
+ "years": [
+  2021,
+  2026
+ ],
+ "country_km2": 2593.1,
+ "coverage": {
+  "2021": 0.9998,
+  "2026": 0.9997
+ },
+ "country_median_ndvi": [
+  0.801,
+  0.636
+ ],
+ "share_country_drop_gt_0p1": 0.421,
+ "share_country_gain_gt_0p1": 0.033,
+ "by_landcover": {
+  "Forest": {
+   "area_km2": 1199.2,
+   "ndvi_before": 0.857,
+   "ndvi_after": 0.86,
+   "median_change": -0.004,
+   "share_drop_gt_0p1": 0.104
+  },
+  "Grassland": {
+   "area_km2": 766.8,
+   "ndvi_before": 0.775,
+   "ndvi_after": 0.524,
+   "median_change": -0.23,
+   "share_drop_gt_0p1": 0.806
+  },
+  "Cropland": {
+   "area_km2": 469.4,
+   "ndvi_before": 0.63,
+   "ndvi_after": 0.407,
+   "median_change": -0.214,
+   "share_drop_gt_0p1": 0.689
+  },
+  "Built-up": {
+   "area_km2": 149.0,
+   "ndvi_before": 0.335,
+   "ndvi_after": 0.287,
+   "median_change": -0.034,
+   "share_drop_gt_0p1": 0.161
+  }
+ },
+ "forest_check": {
+  "hansen_loss_2022_2024_ha": 1927,
+  "hansen_loss_ndvi": [
+   0.822,
+   0.813
+  ],
+  "stable_forest_ndvi": [
+   0.859,
+   0.86
+  ],
+  "hansen_loss_share_drop_gt_0p1": 0.173,
+  "stable_forest_share_drop_gt_0p1": 0.107
+ },
+ "timeseries": {
+  "dates_used": 168,
+  "summer_dates": {
+   "2019": 11,
+   "2020": 8,
+   "2021": 7,
+   "2022": 8,
+   "2023": 8,
+   "2024": 7,
+   "2025": 9,
+   "2026": 8
+  },
+  "summer_median": {
+   "2019": {
+    "Forest": 0.848,
+    "Grassland": 0.693,
+    "Cropland": 0.574
+   },
+   "2020": {
+    "Forest": 0.831,
+    "Grassland": 0.668,
+    "Cropland": 0.572
+   },
+   "2021": {
+    "Forest": 0.846,
+    "Grassland": 0.742,
+    "Cropland": 0.655
+   },
+   "2022": {
+    "Forest": 0.804,
+    "Grassland": 0.424,
+    "Cropland": 0.319
+   },
+   "2023": {
+    "Forest": 0.835,
+    "Grassland": 0.636,
+    "Cropland": 0.601
+   },
+   "2024": {
+    "Forest": 0.829,
+    "Grassland": 0.722,
+    "Cropland": 0.584
+   },
+   "2025": {
+    "Forest": 0.854,
+    "Grassland": 0.665,
+    "Cropland": 0.561
+   },
+   "2026": {
+    "Forest": 0.84,
+    "Grassland": 0.552,
+    "Cropland": 0.445
+   }
+  },
+  "summer_anomaly": {
+   "2019": {
+    "Forest": 0.012,
+    "Grassland": 0.055,
+    "Cropland": 0.035
+   },
+   "2020": {
+    "Forest": -0.005,
+    "Grassland": 0.03,
+    "Cropland": 0.033
+   },
+   "2021": {
+    "Forest": 0.01,
+    "Grassland": 0.104,
+    "Cropland": 0.116
+   },
+   "2022": {
+    "Forest": -0.031,
+    "Grassland": -0.213,
+    "Cropland": -0.22
+   },
+   "2023": {
+    "Forest": -0.0,
+    "Grassland": -0.001,
+    "Cropland": 0.062
+   },
+   "2024": {
+    "Forest": -0.007,
+    "Grassland": 0.084,
+    "Cropland": 0.045
+   },
+   "2025": {
+    "Forest": 0.018,
+    "Grassland": 0.027,
+    "Cropland": 0.022
+   },
+   "2026": {
+    "Forest": 0.004,
+    "Grassland": -0.085,
+    "Cropland": -0.094
+   }
+  },
+  "month_6_median": {
+   "2019": {
+    "Forest": 0.852,
+    "Grassland": 0.734,
+    "Cropland": 0.689
+   },
+   "2020": {
+    "Forest": 0.825,
+    "Grassland": 0.709,
+    "Cropland": 0.596
+   },
+   "2021": {
+    "Forest": 0.846,
+    "Grassland": 0.727,
+    "Cropland": 0.671
+   },
+   "2022": {
+    "Forest": 0.864,
+    "Grassland": 0.711,
+    "Cropland": 0.647
+   },
+   "2023": {
+    "Forest": 0.831,
+    "Grassland": 0.636,
+    "Cropland": 0.603
+   },
+   "2024": {
+    "Forest": 0.859,
+    "Grassland": 0.731,
+    "Cropland": 0.627
+   },
+   "2025": {
+    "Forest": 0.876,
+    "Grassland": 0.724,
+    "Cropland": 0.649
+   },
+   "2026": {
+    "Forest": 0.849,
+    "Grassland": 0.666,
+    "Cropland": 0.569
+   }
+  },
+  "month_7_median": {
+   "2019": {
+    "Forest": 0.843,
+    "Grassland": 0.622,
+    "Cropland": 0.528
+   },
+   "2020": {
+    "Forest": 0.842,
+    "Grassland": 0.646,
+    "Cropland": 0.554
+   },
+   "2021": {
+    "Forest": 0.822,
+    "Grassland": 0.741,
+    "Cropland": 0.655
+   },
+   "2022": {
+    "Forest": 0.791,
+    "Grassland": 0.417,
+    "Cropland": 0.289
+   },
+   "2023": {
+    "Forest": 0.79,
+    "Grassland": 0.554,
+    "Cropland": 0.437
+   },
+   "2024": {
+    "Forest": 0.821,
+    "Grassland": 0.713,
+    "Cropland": 0.569
+   },
+   "2025": {
+    "Forest": 0.839,
+    "Grassland": 0.655,
+    "Cropland": 0.549
+   },
+   "2026": {
+    "Forest": 0.822,
+    "Grassland": 0.49,
+    "Cropland": 0.391
+   }
+  },
+  "month_8_median": {
+   "2019": {
+    "Forest": 0.848,
+    "Grassland": 0.693,
+    "Cropland": 0.526
+   },
+   "2020": {
+    "Forest": 0.831,
+    "Grassland": 0.502,
+    "Cropland": 0.42
+   },
+   "2021": {
+    "Forest": 0.827,
+    "Grassland": 0.772,
+    "Cropland": 0.589
+   },
+   "2022": {
+    "Forest": 0.764,
+    "Grassland": 0.396,
+    "Cropland": 0.295
+   },
+   "2023": {
+    "Forest": 0.858,
+    "Grassland": 0.804,
+    "Cropland": 0.623
+   },
+   "2024": {
+    "Forest": 0.829,
+    "Grassland": 0.733,
+    "Cropland": 0.587
+   },
+   "2025": {
+    "Forest": 0.837,
+    "Grassland": 0.665,
+    "Cropland": 0.516
+   },
+   "2026": {
+    "Forest": 0.726,
+    "Grassland": 0.364,
+    "Cropland": 0.276
+   }
+  }
+ }
+}

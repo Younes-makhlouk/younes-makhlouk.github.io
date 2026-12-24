@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping the Christmas 2023 flood with Sentinel-1 radar · Younes Makhlouk</title>
+  <meta name="description" content="Flood extent of the Aller and Weser around Verden (Lower Saxony) on 27 December 2023, mapped with Sentinel-1 radar change detection.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Younes Makhlouk</a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn btn-small" href="../files/Younes_Makhlouk_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="wrap narrow">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <p class="eyebrow">Personal project · Flood mapping with radar</p>
+        <h1>Mapping the Christmas 2023 flood in Lower Saxony with Sentinel-1 radar</h1>
+        <p class="lead">Around Christmas 2023, long-lasting rain on already saturated ground flooded wide parts of
+          Lower Saxony. Radar sees through clouds, so Sentinel-1 could map the water along the Aller and Weser around
+          Verden in the middle of the bad weather: about 60 km² of land was under water on 27 December.</p>
+        <ul class="tags"><li>Sentinel-1 SAR</li><li>Change detection</li><li>Python</li><li>Flood mapping</li><li>Land cover</li></ul>
+        <dl class="keyfacts">
+          <div><dt>Flooded area</dt><dd>≈ 60 km²</dd></div>
+          <div><dt>Share of map area</dt><dd>5.7 %</dd></div>
+          <div><dt>Grassland flooded</dt><dd>40 km²</dd></div>
+          <div><dt>Cropland flooded</dt><dd>20 km²</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow prose">
+        <h2>Why this area</h2>
+        <p>Floods are a real risk in Germany: the Ahr and Erft in July 2021, Lower Saxony at Christmas 2023, and Bavaria and
+           Baden-Württemberg in June 2024. The lower Aller and the Weser near Verden flow through wide, flat floodplains
+           where water spreads over large areas and stays for days. Those are also the conditions where satellite radar works best.</p>
+
+        <figure>
+          <img src="../img/flood/01_flood_map.png" alt="Flood map of the Aller and Weser around Verden on 27 December 2023">
+          <figcaption>Flooded land on 27 December 2023 (light blue) next to the normal river and lake water (dark blue).
+            The flood follows the Aller floodplain from Rethem to Verden and the Weser near Hoya and Langwedel.</figcaption>
+        </figure>
+
+        <h2>Data</h2>
+        <ul>
+          <li><strong>Sentinel-1 radar</strong>, radiometrically terrain-corrected (RTC) VV backscatter, from Microsoft Planetary Computer.
+              All images come from the same orbit (descending, track 139), so the viewing angle is identical.</li>
+          <li><strong>Reference</strong>: median of 8 images from August–October 2023 (normal conditions).
+              <strong>Flood image</strong>: 27 December 2023.</li>
+          <li><strong>ESA WorldCover 2021</strong> for normal water and land cover. <strong>Copernicus DEM</strong> for slopes.
+              A Sentinel-2 image from September 2023 serves as the map background.</li>
+        </ul>
+
+        <h2>Method</h2>
+        <ol>
+          <li>Smooth the radar images with a 3×3 median filter to reduce speckle (radar "noise").</li>
+          <li>Open water reflects the radar signal away from the satellite and looks black. The histogram of the flood image has
+              two peaks, water near −20 dB and land near −9 dB. The <strong>threshold (−15.6 dB)</strong> is the lowest point between them.</li>
+          <li>A pixel counts as flooded when it is darker than the threshold <strong>and</strong> at least 3 dB darker than in the reference.</li>
+          <li>Remove normal water (WorldCover water, or already dark in the reference), slopes above 5°, and patches smaller than 1 ha.</li>
+          <li>Overlay the flood with WorldCover to see which land was under water.</li>
+        </ol>
+
+        <figure>
+          <img src="../img/flood/02_radar_before_during.png" alt="Sentinel-1 radar image before and during the flood">
+          <figcaption>The raw evidence: the same area in normal conditions and on 27 December 2023. Flooded fields turn black.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../img/flood/04_threshold.png" alt="Histogram of radar backscatter with the water threshold">
+          <figcaption>The threshold comes from the data itself: the gap between the water peak and the land peak.</figcaption>
+        </figure>
+
+        <h2>Results</h2>
+        <p>On 27 December 2023 about <strong>60 km²</strong> of land was flooded in the 1,060 km² map area. Two thirds of it
+           was <strong>grassland</strong> (40 km²), mostly meadows in the floodplains. One third was <strong>cropland</strong> (20 km²).
+           The wide floodplain between Rethem and Verden held most of the water.</p>
+
+        <figure>
+          <img src="../img/flood/03_flood_by_landcover.png" alt="Bar chart of flooded area by land cover">
+          <figcaption>Flooded area by land cover (ESA WorldCover 2021).</figcaption>
+        </figure>
+
+        <h2>Limitations</h2>
+        <ul>
+          <li><strong>Towns and forests are blind spots.</strong> Buildings bounce the radar signal back strongly, and tree crowns hide
+              the water, so flooding in built-up areas or forests is not detected. The 0 km² for built-up land does not mean no houses were affected.</li>
+          <li><strong>One image is a snapshot.</strong> The water kept spreading after 27 December. An image from another orbit on
+              30 December suggested even more water, but it covered only part of the area.</li>
+          <li>The image from 8 January 2024 could not be used. The whole scene, land included, became darker, probably from
+              frost or snow, so it could not be compared fairly.</li>
+          <li>Wind can roughen the water surface and make it look like land. Two of the four orbits showed much less water,
+              probably for this reason or because of their steeper viewing angle.</li>
+          <li>No field validation. The next step is a comparison with official flood zones (Überschwemmungsgebiete) and with
+              Copernicus Emergency Management Service maps, where available.</li>
+        </ul>
+
+        <h2>What I would do next</h2>
+        <ul>
+          <li>Map every pass from 22 December to mid-January to show how the flood grew and drained.</li>
+          <li>Add a height-above-nearest-drainage (HAND) layer to remove remaining false water on higher ground.</li>
+          <li>Run the same workflow in SNAP or Google Earth Engine and compare the results.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <p>Python scripts (open data from Microsoft Planetary Computer and AWS, no account needed) and the summary numbers.
+           <a href="https://github.com/younes-makhlouk/younes-makhlouk.github.io/tree/main/code/flood-lower-saxony-2023" target="_blank" rel="noopener">See the code on GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Younes Makhlouk</div>
+  </footer>
+</body>
+</html>
